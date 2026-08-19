@@ -12,9 +12,13 @@ type StockItem struct {
 }
 
 func stockHandler(w http.ResponseWriter, r *http.Request) {
-	item := StockItem{Item: "widget", Quantity: 99}
+	items := []StockItem{
+		{Item: "widget", Quantity: 42},
+		{Item: "gadget", Quantity: 17},
+		{Item: "gizmo", Quantity: 5},
+	}
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(item)
+	json.NewEncoder(w).Encode(items)
 }
 
 func main() {
